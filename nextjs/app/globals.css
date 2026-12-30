@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+/* Brand tokens, taken from public/logo.webp */
+@theme {
+  --color-brand: #00a758; /* logo green */
+  --color-brand-dark: #00783f; /* text and buttons (AA contrast on white) */
+  --color-brand-deep: #0b3b27;
+  --color-leaf: #a8cf45; /* light stalk green */
+  --color-gold: #cbad3c; /* rice grain */
+  --color-gold-light: #ecd98a;
+  --color-cream: #f8f6ea;
+  --color-ink: #34413a;
+
+  --animate-menu-in: menu-in 0.3s ease both;
+  --animate-hero-in: hero-in 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+  --animate-progress: progress 5s linear both;
+
+  @keyframes menu-in {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes hero-in {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+  }
+  @keyframes progress {
+    from {
+      width: 0;
+    }
+    to {
+      width: 100%;
+    }
+  }
+}
+
+/* The font variables are set by next/font in app/layout.tsx */
+@theme inline {
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-heading), "Times New Roman", serif;
+}
+
+@layer base {
+  body {
+    @apply overflow-x-hidden bg-white font-sans text-ink antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-serif;
+  }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  .field {
+    @apply w-full rounded-lg border border-ink/25 bg-white px-5 py-3 text-base outline-hidden transition focus:border-brand focus:ring-2 focus:ring-brand/25;
+  }
+  .card {
+    @apply rounded-xl border border-ink/10 bg-white shadow-md;
+  }
+}
